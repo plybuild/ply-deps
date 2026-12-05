@@ -31,7 +31,57 @@ repeatable commands.
 
 ## Install
 
-Requires Rust/Cargo and a C compiler for the Java parser.
+Download the archive and its matching `.sha256` file from
+[GitHub Releases](https://github.com/plybuild/ply-deps/releases):
+
+| Platform | Archive |
+|---|---|
+| macOS, Apple silicon (arm64) | `ply-deps-<tag>-aarch64-apple-darwin.tar.gz` |
+| Linux, x86_64 (Ubuntu 24.04 or newer) | `ply-deps-<tag>-x86_64-unknown-linux-gnu.tar.gz` |
+
+In the download directory, set `archive` to the file you downloaded. For example,
+for macOS and tag `v1.0.0`:
+
+```sh
+archive=ply-deps-v1.0.0-aarch64-apple-darwin.tar.gz
+```
+
+Verify the checksum before extracting. On macOS:
+
+```sh
+shasum -a 256 -c "$archive.sha256"
+```
+
+On Linux:
+
+```sh
+sha256sum -c "$archive.sha256"
+```
+
+After verification reports `OK`, extract and install:
+
+```sh
+tar -xzf "$archive"
+mkdir -p "$HOME/.local/bin"
+install -m 755 ply-deps "$HOME/.local/bin/ply-deps"
+export PATH="$HOME/.local/bin:$PATH"
+ply-deps version
+```
+
+Add `~/.local/bin` to `PATH` in your shell configuration to keep it available in
+new terminals. The archive also contains `LICENSE`, `NOTICE` and `README.md`.
+
+The macOS binary is unsigned. If macOS blocks it because it was downloaded from
+the internet, and you trust the download after verifying its checksum, remove
+quarantine from this binary and run it again:
+
+```sh
+xattr -d com.apple.quarantine "$HOME/.local/bin/ply-deps"
+ply-deps version
+```
+
+Alternatively, build from source. This requires Rust/Cargo and a C compiler for
+the Java parser:
 
 ```sh
 cargo install --git https://github.com/plybuild/ply-deps --locked

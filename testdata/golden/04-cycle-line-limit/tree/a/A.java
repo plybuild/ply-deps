@@ -1,0 +1,23 @@
+package a;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+import b.B;
+public class A {}

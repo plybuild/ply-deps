@@ -1,0 +1,1 @@
+package u; class A {}

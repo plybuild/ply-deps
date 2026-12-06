@@ -80,22 +80,12 @@ xattr -d com.apple.quarantine "$HOME/.local/bin/ply-deps"
 ply-deps version
 ```
 
-Alternatively, build from source. This requires Rust/Cargo and a C compiler for
-the Java parser:
+On other platforms, build from source. This requires Rust/Cargo and a C
+compiler for the Java parser:
 
 ```sh
 cargo install --git https://github.com/plybuild/ply-deps --locked
 ```
-
-Or install from a clone:
-
-```sh
-git clone https://github.com/plybuild/ply-deps
-cd ply-deps
-cargo install --path . --locked
-```
-
-Ensure Cargo's install directory (normally `~/.cargo/bin`) is on `PATH`.
 
 ## Run
 

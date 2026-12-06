@@ -5,7 +5,7 @@ reads source files, builds a package dependency graph from imports and resolved
 references into packages shared across modules, and writes JSON for agents and scripts.
 It is designed for use by agents, not directly by humans.
 
-ply-deps is made by Codify Consulting AS.
+ply-deps is made by [Codify Consulting AS](https://codify-consulting.no).
 The code is written with AI agents (Claude and Codex) under human direction and review.
 
 A package's **reach** is the fraction of production code in that package and

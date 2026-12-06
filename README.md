@@ -165,15 +165,19 @@ imports, inherited member names and Javadoc references are not measured.
 | 2 | Usage error. Stdout is empty; fix arguments using stderr and `ply-deps help`. |
 | 3 | Run failed. Discard stdout, which may be incomplete, and inspect stderr. |
 
-## Claude Code skill
+## Agent skill
 
-Install the CLI first. Copy [skills/ply-deps/SKILL.md](skills/ply-deps/SKILL.md)
-to `~/.claude/skills/ply-deps/SKILL.md` for personal use, or to
-`.claude/skills/ply-deps/SKILL.md` in the project you want to analyze. These are
-the standard Claude Code skill locations.
-Ask Claude to use ply-deps to measure package dependencies or compare a change.
-The skill guides status checks, interpretation, cycle investigation and before/after
-measurement; installing the CLI alone does not install the skill.
+Install the CLI first. [skills/ply-deps/SKILL.md](skills/ply-deps/SKILL.md) is a
+standard agent skill. Copy the `skills/ply-deps` folder to your agent's skills
+directory, for example:
+
+- Claude Code: `~/.claude/skills/ply-deps/`, or `.claude/skills/ply-deps/` in a project
+- Codex: `~/.agents/skills/ply-deps/`, or `.agents/skills/ply-deps/` in a project
+
+Ask your agent to use ply-deps to measure how packages depend on each other or
+to compare a change. The skill guides status checks, interpretation, cycle
+investigation and before/after measurement; installing the CLI alone does not
+install the skill.
 
 ## Development
 

@@ -16,7 +16,7 @@ affect on average. It adds the reach within the line's own package (`own`)
 and the reach into packages that import it directly or indirectly (`importers`).
 D turns R into an experimental, uncalibrated score from 1 to 10. Lower R gives
 higher D. D is 10 at R ≤ 10%, 9 at 25%, and 1 at 100%. See the
-[README](../../README.md#ply-deps) for the formula.
+[README](https://github.com/plybuild/ply-deps#ply-deps) for the formula.
 
 There is no D below 10,000 production code lines. If the scan finds a
 `.kt` file, even outside the selected modules, it stops before analyzing

@@ -11,6 +11,18 @@ If D is null, report that no score is available and give the status reason.
 The score is the human's output; use the rest of the JSON as working evidence
 for investigation and comparison.
 
+R is the share of production code that a change to one production line can
+affect on average. It adds the reach within the line's own package (`own`)
+and the reach into packages that import it directly or indirectly (`importers`).
+D turns R into an experimental, uncalibrated score from 1 to 10. Lower R gives
+higher D. D is 10 at R ≤ 10%, 9 at 25%, and 1 at 100%. See the
+[README](../../README.md#ply-deps) for the formula.
+
+There is no D below 10,000 production code lines. If the scan finds a
+`.kt` file, even outside the selected modules, it stops before analyzing
+source code. The graph is `unavailable` with reason `kotlin_sources_present`,
+and D is null.
+
 1. Establish the requested root and scope. Run `ply-deps version` and record
    it with the source revision or working-tree state. Run
    `ply-deps measure <root> [<module>...]`, replacing the placeholders.
@@ -63,8 +75,8 @@ for investigation and comparison.
    imports or inherited member names. A complete graph is complete for this
    model; unchanged source coupling is not an improvement.
    For before/after comparison, use D with supporting evidence from
-   `limited_by`, `R`, `own` and `importers`. Higher D is better, with target 9;
-   its scale is experimental and uncalibrated. Compare `exact` fractions:
+   `limited_by`, `R`, `own` and `importers`. The target is D = 9.
+   Compare `exact` fractions:
    D's `display` rounds down to one decimal, while R's is a percentage. `limited_by` is `own` for dominant package
    size, `importers` for dominant importer reach, `both` for equal terms, or
    `none` at D = 10.

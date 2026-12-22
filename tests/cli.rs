@@ -31,7 +31,7 @@ fn error(out: Output, exit: i32, code: &str) {
 fn version_and_help() {
     let out = cli(Path::new("."), &["version"]);
     assert_eq!(out.status.code(), Some(0));
-    assert_eq!(out.stdout, b"ply-deps 1.0.0\n");
+    assert_eq!(out.stdout, b"ply-deps 1.0.1\n");
     assert_eq!(out.stdout, format!("ply-deps {}\n", env!("CARGO_PKG_VERSION")).as_bytes());
     assert!(out.stderr.is_empty());
     let out = cli(Path::new("."), &["help"]);

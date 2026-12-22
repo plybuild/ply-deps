@@ -40,10 +40,10 @@ Download the archive and its matching `.sha256` file from
 | Linux, x86_64 (Ubuntu 24.04 or newer) | `ply-deps-<tag>-x86_64-unknown-linux-gnu.tar.gz` |
 
 In the download directory, set `archive` to the file you downloaded. For example,
-for macOS and tag `v1.0.0`:
+for macOS and tag `v1.0.1`:
 
 ```sh
-archive=ply-deps-v1.0.0-aarch64-apple-darwin.tar.gz
+archive=ply-deps-v1.0.1-aarch64-apple-darwin.tar.gz
 ```
 
 Verify the checksum before extracting. On macOS:
